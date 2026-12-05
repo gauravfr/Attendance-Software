@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.env
+npm-debug.log*
+coverage/
+server/uploads/logos/*
+!server/uploads/logos/.gitkeep
+server/uploads/payment-proofs/*
+!server/uploads/payment-proofs/.gitkeep
+.DS_Store

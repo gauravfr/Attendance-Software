@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — ClassesPro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/dashboard-modern.css">
+  <link rel="stylesheet" href="../assets/css/billing-workspaces.css">
+  <link rel="stylesheet" href="../assets/css/gateway-settings.css">
+  <link rel="stylesheet" href="../assets/css/premium-dashboard.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="sidebar">
+      <a class="logo" href="#dashboard"><span class="logo-mark">C</span><span>ClassesPro</span></a>
+      <nav id="sideNav" aria-label="Dashboard navigation">
+        <p class="nav-group">Dashboard</p>
+        <a class="side-link active" href="#dashboard" data-page="dashboard"><span>⌂</span>Dashboard</a>
+        <p class="nav-group">Students</p>
+        <a class="side-link" href="#students" data-page="students"><span>♙</span>Students</a>
+        <a class="side-link" href="#add-student" data-page="add-student"><span>＋</span>Add Student</a>
+        <a class="side-link" href="#classes" data-page="classes"><span>◇</span>Classes</a>
+        <p class="nav-group">Billing</p>
+        <a class="side-link" href="#fee-collection" data-page="fee-collection"><span>₹</span>Collect Payment</a>
+        <a class="side-link" href="#payments" data-page="payments"><span>↻</span>Payment History</a>
+        <a class="side-link" href="#pending" data-page="pending"><span>!</span>Pending Fees</a>
+        <p class="nav-group">Reports</p>
+        <a class="side-link" href="#reports" data-page="reports"><span>↗</span>Financial Reports</a>
+        <p class="nav-group">Account</p>
+        <a class="side-link" href="#payment-account" data-page="payment-account"><span>₹</span>Payment Settings</a>
+        <a class="side-link" href="#subscription" data-page="subscription"><span>★</span>Subscription</a>
+        <a class="side-link" href="#settings" data-page="settings"><span>⚙</span>Institute Settings</a>
+        <button class="side-link logout-link" id="logout" type="button"><span>↪</span>Logout</button>
+      </nav>
+    </aside>
+    <div class="drawer-overlay" id="overlay"></div>
+    <div class="main">
+      <header class="top">
+        <div class="top-left"><button class="menu" id="menu" aria-label="Open navigation">☰</button><input class="top-search" placeholder="Search students, receipts…" aria-label="Search"></div>
+        <div class="top-right"><span class="sub-badge">● ACTIVE</span><span id="topInstitute">Institute</span><span class="avatar" id="avatar">CP</span></div>
+      </header>
+      <main class="workspace" id="workspace" aria-live="polite"><div class="skeleton"></div></main>
+    </div>
+  </div>
+  <dialog class="modal" id="modal"><div class="modal-body" id="modalBody"></div></dialog>
+  <div class="toast-stack" aria-live="polite"></div>
+  <script type="module" src="../assets/js/dashboard.js"></script>
+  <script type="module" src="../assets/js/dashboard-actions.js"></script>
+  <script type="module" src="../assets/js/premium-ui.js"></script>
+</body>
+</html>
