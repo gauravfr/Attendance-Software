@@ -533,3 +533,118 @@ body{overflow-x:hidden}.student-app{background:#f6f7fb}.student-side{width:252px
         );
     }
 }
+
+/* Student online fee payment */
+
+.student-online-payment {
+    display: grid;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.student-online-payment h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+}
+
+.student-payment-choice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.student-payment-choice:has(input:checked) {
+    border-color: #dc2626;
+    background: #fff7f7;
+}
+
+.student-payment-choice input {
+    width: 18px;
+    height: 18px;
+    accent-color: #dc2626;
+    flex-shrink: 0;
+}
+
+.student-payment-choice strong,
+.student-payment-choice small {
+    display: block;
+}
+
+.student-payment-choice small {
+    color: #64748b;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+#partialAmountField[hidden] {
+    display: none !important;
+}
+
+#onlinePaymentAmount {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.student-razorpay-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #d1fae5;
+    background: #f0fdf4;
+    border-radius: 12px;
+}
+
+.student-razorpay-option strong,
+.student-razorpay-option small {
+    display: block;
+}
+
+.student-razorpay-option small {
+    margin-top: 5px;
+    color: #64748b;
+}
+
+#studentPayNow {
+    width: 100%;
+    min-height: 52px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+#studentPayNow:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-payment-disclaimer {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .student-online-payment {
+        gap: 12px;
+        padding: 18px 0;
+    }
+
+    .student-payment-choice,
+    .student-razorpay-option {
+        padding: 14px;
+    }
+}   
