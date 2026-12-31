@@ -70,7 +70,12 @@ router.post("/razorpay", async (req, res, next) => {
     if (payload.event === "payment.failed") {
       if (attempt.status !== "verified")
         await Attempt.updateOne(
-          { _id: attempt._id },
+          {
+            _id: attempt._id,
+            status: {
+              $in: ["created", "pending", "failed"],
+            },
+          },
           {
             $set: { status: "failed", providerStatus: paymentEntity?.status || "failed", failureCode: paymentEntity?.error_code, failureDescription: paymentEntity?.error_description },
             $addToSet: { processedEventIds: eventId },

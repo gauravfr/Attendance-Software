@@ -158,7 +158,6 @@ router.post("/public/:token/razorpay/confirm", async (req, res) => {
     payment.currency !== "INR" ||
     Number(payment.amount) !== Math.round(attempt.amount * 100) ||
     payment.status !== "captured" ||
-    Number(payment.amount_refunded || 0) !== 0 ||
     Number(payment.amount_refunded || 0) !== 0
   )
     return fail(res, "Razorpay has not confirmed a captured payment.", [], 409);
@@ -166,7 +165,6 @@ router.post("/public/:token/razorpay/confirm", async (req, res) => {
     attemptId: attempt._id,
     providerPaymentId: payment.id,
     providerStatus: payment.status,
-    paymentMethod: payment.method,
     paymentMethod: payment.method,
     source: "checkout_confirmation",
   });
