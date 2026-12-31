@@ -146,7 +146,7 @@ router.post("/razorpay/create-order", requireStudentCsrf, studentPaymentLimiter,
   }
 });
 
-router.post("/razorpay/confirm", requireStudentCsrf, async (req, res, next) => {
+router.post("/razorpay/confirm", requireStudentCsrf, studentPaymentLimiter, async (req, res, next) => {
   try {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
 

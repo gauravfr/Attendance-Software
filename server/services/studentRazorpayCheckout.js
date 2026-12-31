@@ -86,30 +86,52 @@ export async function createStudentRazorpayCheckout({ student, amount, clientReq
 
   const internalOrderId = `STU-${crypto.randomBytes(12).toString("hex")}`;
 
-  const order = await createRazorpayOrder({
-    credentials,
-    amountPaise,
-    receipt: internalOrderId,
-    notes: {
-      studentId: String(studentId),
-      ownerId: String(ownerId),
-    },
-  });
+  let attempt;
 
-  const attempt = await Attempt.create({
-    checkoutSource: "student_portal",
-    ownerId,
-    studentId,
-    provider: "razorpay",
-    environment,
-    internalOrderId,
-    providerOrderId: order.providerOrderId,
-    amount: amountPaise / 100,
-    currency: "INR",
-    status: "pending",
-    providerStatus: order.status,
-    clientRequestId: requestId,
-  });
+  try {
+    attempt = await Attempt.create({
+      checkoutSource: "student_portal",
+      ownerId,
+      studentId,
+      provider: "razorpay",
+      environment,
+      internalOrderId,
+      providerOrderId: `reserved_${internalOrderId}`,
+      amount: amountPaise / 100,
+      currency: "INR",
+      status: "created",
+      providerStatus: "reserved",
+      clientRequestId: requestId,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      throw checkoutError("A payment request is already active.", 409);
+    }
+
+    throw error;
+  }
+
+  try {
+    const order = await createRazorpayOrder({
+      credentials,
+      amountPaise,
+      receipt: internalOrderId,
+      notes: {
+        studentId: String(studentId),
+        ownerId: String(ownerId),
+      },
+    });
+
+    attempt.providerOrderId = order.providerOrderId;
+    attempt.providerStatus = order.status;
+    attempt.status = "pending";
+
+    await attempt.save();
+  } catch (error) {
+    console.error("[Student Razorpay] Order creation requires review:", internalOrderId);
+
+    throw checkoutError("Payment setup could not be confirmed. Contact your institute before retrying.", 503);
+  }
 
   return {
     attemptId: attempt.id,
