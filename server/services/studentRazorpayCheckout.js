@@ -97,6 +97,7 @@ export async function createStudentRazorpayCheckout({ student, amount, clientReq
   });
 
   const attempt = await Attempt.create({
+    checkoutSource: "student_portal",
     ownerId,
     studentId,
     provider: "razorpay",

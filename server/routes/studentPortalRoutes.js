@@ -10,6 +10,7 @@ import { calculateAttendanceSummary, countStatuses, defaultAttendanceSettings } 
 import { loadGatewaySettings, gatewayPublicStatus } from "../services/gatewayCredentials.js";
 import { createStudentRazorpayCheckout, confirmStudentRazorpayCheckout } from "../services/studentRazorpayCheckout.js";
 import { ok, fail } from "../utils/apiResponse.js";
+import { studentPaymentLimiter } from "../middleware/rateLimiters.js";
 
 const router = Router();
 router.use(authenticateStudent);
@@ -127,7 +128,7 @@ router.post("/sessions/revoke", requireStudentCsrf, async (req, res) => {
   ok(res, "All student sessions revoked.");
 });
 
-router.post("/razorpay/create-order", requireStudentCsrf, async (req, res, next) => {
+router.post("/razorpay/create-order", requireStudentCsrf, studentPaymentLimiter, async (req, res, next) => {
   try {
     const result = await createStudentRazorpayCheckout({
       student: req.student,
