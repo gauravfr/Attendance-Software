@@ -20,31 +20,175 @@
     <aside class="side" id="sidebar">
       <a class="logo" href="#dashboard"><span class="logo-mark">C</span><span>ClassesPro</span></a>
       <nav id="sideNav" aria-label="Dashboard navigation">
-        <p class="nav-group">Dashboard</p>
-        <a class="side-link active" href="#dashboard" data-page="dashboard"><span>⌂</span>Dashboard</a>
-        <p class="nav-group">Students</p>
-        <a class="side-link" href="#students" data-page="students"><span>♙</span>Students</a>
-        <a class="side-link" href="#add-student" data-page="add-student"><span>＋</span>Add Student</a>
-        <a class="side-link" href="#classes" data-page="classes"><span>◇</span>Classes</a>
-        <p class="nav-group">Billing</p>
-        <a class="side-link" href="#fee-collection" data-page="fee-collection"><span>₹</span>Collect Payment</a>
-        <a class="side-link" href="#payments" data-page="payments"><span>↻</span>Payment History</a>
-        <a class="side-link" href="#pending" data-page="pending"><span>!</span>Pending Fees</a>
-        <p class="nav-group">Reports</p>
-        <a class="side-link" href="#reports" data-page="reports"><span>↗</span>Financial Reports</a>
-        <p class="nav-group">Account</p>
-        <a class="side-link" href="#payment-account" data-page="payment-account"><span>₹</span>Payment Settings</a>
-        <a class="side-link" href="#subscription" data-page="subscription"><span>★</span>Subscription</a>
-        <a class="side-link" href="#settings" data-page="settings"><span>⚙</span>Institute Settings</a>
-        <button class="side-link logout-link" id="logout" type="button"><span>↪</span>Logout</button>
-      </nav>
+
+    <p class="nav-group">Overview</p>
+
+    <a class="side-link active" href="#dashboard" data-page="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <p class="nav-group">Student Management</p>
+
+    <a class="side-link" href="#students" data-page="students">
+        <i data-lucide="users"></i>
+        <span>Students</span>
+    </a>
+
+    <a class="side-link" href="#add-student" data-page="add-student">
+        <i data-lucide="user-plus"></i>
+        <span>Add Student</span>
+    </a>
+
+    <a class="side-link" href="#classes" data-page="classes">
+        <i data-lucide="graduation-cap"></i>
+        <span>Classes</span>
+    </a>
+
+    <p class="nav-group">Billing</p>
+
+    <a class="side-link" href="#fee-collection" data-page="fee-collection">
+        <i data-lucide="wallet"></i>
+        <span>Collect Payment</span>
+    </a>
+
+    <a class="side-link" href="#payments" data-page="payments">
+        <i data-lucide="receipt-text"></i>
+        <span>Payment History</span>
+    </a>
+
+    <a class="side-link" href="#pending" data-page="pending">
+        <i data-lucide="clock"></i>
+        <span>Pending Fees</span>
+    </a>
+
+    <p class="nav-group">Reports</p>
+
+    <a class="side-link" href="#reports" data-page="reports">
+        <i data-lucide="chart-no-axes-combined"></i>
+        <span>Financial Reports</span>
+    </a>
+
+    <p class="nav-group">Account</p>
+
+    <a class="side-link" href="#payment-account" data-page="payment-account">
+        <i data-lucide="credit-card"></i>
+        <span>Payment Settings</span>
+    </a>
+
+    <a class="side-link" href="#subscription" data-page="subscription">
+        <i data-lucide="badge-check"></i>
+        <span>Subscription</span>
+    </a>
+
+    <a class="side-link" href="#settings" data-page="settings">
+        <i data-lucide="settings"></i>
+        <span>Institute Settings</span>
+    </a>
+
+    <div class="sidebar-divider"></div>
+
+    <button class="side-link logout-link" id="logout" type="button">
+        <i data-lucide="log-out"></i>
+        <span>Logout</span>
+    </button>
+
+
+</nav>
     </aside>
     <div class="drawer-overlay" id="overlay"></div>
     <div class="main">
       <header class="top">
-        <div class="top-left"><button class="menu" id="menu" aria-label="Open navigation">☰</button><input class="top-search" placeholder="Search students, receipts…" aria-label="Search"></div>
-        <div class="top-right"><span class="sub-badge">● ACTIVE</span><span id="topInstitute">Institute</span><span class="avatar" id="avatar">CP</span></div>
-      </header>
+
+    <div class="top-left">
+
+        <button class="menu header-icon-btn"
+                id="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-controls="sidebar"
+                aria-expanded="true">
+            <i data-lucide="panel-left"></i>
+        </button>
+
+        <div class="header-divider"></div>
+
+        <div class="header-page">
+            <span class="header-caption">Workspace</span>
+            <strong id="headerPageTitle">Dashboard</strong>
+        </div>
+
+    </div>
+
+    <div class="top-right">
+
+        <div class="header-search">
+            <i data-lucide="search"></i>
+            <input class="top-search"
+                   placeholder="Search students, receipts..."
+                   aria-label="Search">
+        </div>
+
+        <span class="sub-badge" id="headerSubscription">
+            <span class="subscription-dot"></span>
+            Loading
+        </span>
+
+        <div class="header-divider"></div>
+
+        <div class="header-profile">
+
+            <button class="profile-trigger"
+                    id="profileTrigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <span class="avatar" id="avatar">CP</span>
+
+                <span class="profile-info">
+                    <strong id="topInstitute">Institute</strong>
+                    <small>Institute account</small>
+                </span>
+
+                <i data-lucide="chevron-down"
+                   class="profile-chevron"></i>
+
+            </button>
+
+            <div class="profile-dropdown"
+                 id="profileDropdown"
+                 hidden>
+
+                <div class="profile-dropdown-heading">
+                    <strong id="profileUserName">My Account</strong>
+                    <small id="profileUserEmail"></small>
+                </div>
+
+                <a href="#settings">
+                    <i data-lucide="settings"></i>
+                    Institute Settings
+                </a>
+
+                <a href="#subscription">
+                    <i data-lucide="badge-check"></i>
+                    Subscription
+                </a>
+
+                <div class="profile-dropdown-divider"></div>
+
+                <button type="button" id="headerLogout">
+                    <i data-lucide="log-out"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
       <main class="workspace" id="workspace" aria-live="polite"><div class="skeleton"></div></main>
     </div>
   </div>
@@ -53,5 +197,12 @@
   <script type="module" src="../assets/js/dashboard.js"></script>
   <script type="module" src="../assets/js/dashboard-actions.js"></script>
   <script type="module" src="../assets/js/premium-ui.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
 </body>
 </html>

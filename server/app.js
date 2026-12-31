@@ -33,7 +33,13 @@ const app = express(),
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
-if (process.env.NODE_ENV !== "test") app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
+if (process.env.NODE_ENV !== "test") {
+  app.use(
+    morgan(process.env.NODE_ENV === "production" ? "combined" : "dev", {
+      skip: (req) => /^\/(?:s|student\/setup(?:\.html)?)\/?$/.test(req.path),
+    }),
+  );
+}
 app.post("/api/subscriptions/webhook", express.raw({ type: "application/json", limit: "1mb" }), razorpayWebhook);
 app.use("/api/student-payment-webhooks", express.raw({ type: "application/json", limit: "1mb" }), studentGatewayWebhookRoutes);
 app.use(express.json({ limit: "1mb" }));
@@ -70,6 +76,16 @@ app.use("/api/fee-requests", feeRequestRoutes);
 app.use("/api/billing", billingRoutes);
 app.use("/api/billing", advancedBillingRoutes);
 app.use("/api/admin", adminRoutes);
+app.get(["/s", "/student/setup.html", "/student/setup"], (req, res) => {
+  res.set({
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Robots-Tag": "noindex, nofollow",
+  });
+
+  res.sendFile(path.join(root, "student", "setup.html"), { cacheControl: false });
+});
+
 app.use(express.static(root, { extensions: ["html"] }));
 app.use("/api", notFound);
 app.get("*", (req, res) => res.sendFile(path.join(root, "index.html")));

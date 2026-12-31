@@ -15,6 +15,16 @@ const schema = new mongoose.Schema(
     currency: { type: String, default: "INR" },
     academicYear: String,
     authorizedSignatory: String,
+
+    signatureUrl: {
+      type: String,
+      default: "",
+    },
+
+    stampUrl: {
+      type: String,
+      default: "",
+    },
     timeZone: { type: String, default: "Asia/Kolkata" },
     dateFormat: { type: String, default: "DD/MM/YYYY" },
     paymentAccountName: String,
